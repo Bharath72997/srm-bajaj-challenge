@@ -15,7 +15,8 @@ app.use(express.json({ limit: '1mb' }));
 app.use(express.static(path.join(__dirname, 'public')));
 
 function toUserId(fullname, dob) {
-  return `${String(fullname).toLowerCase().replace(/\s+/g, '')}_${dob}`;
+  const normalizedDob = String(dob).replace(/\D/g, '');
+  return `${String(fullname).toLowerCase().replace(/\s+/g, '')}_${normalizedDob}`;
 }
 
 function buildTree(root, childrenMap) {
