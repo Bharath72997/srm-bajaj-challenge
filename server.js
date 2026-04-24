@@ -284,6 +284,16 @@ app.post('/bfhl', (req, res) => {
   return res.status(200).json(output);
 });
 
+app.get('/bfhl', (_req, res) => {
+  return res.status(200).json({
+    message: 'Endpoint is live. Use POST /bfhl with JSON body: { "data": ["A->B"] }',
+  });
+});
+
+app.get('/', (_req, res) => {
+  return res.sendFile(path.join(__dirname, 'public', 'index.html'));
+});
+
 app.get('/health', (_req, res) => {
   res.json({ status: 'ok' });
 });
