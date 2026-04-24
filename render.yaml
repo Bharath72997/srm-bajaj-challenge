@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: srm-bfhl-challenge
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    autoDeploy: true
+    envVars:
+      - key: USER_FULLNAME
+        sync: false
+      - key: USER_DOB_DDMMYYYY
+        sync: false
+      - key: EMAIL_ID
+        sync: false
+      - key: COLLEGE_ROLL_NUMBER
+        sync: false

@@ -91,6 +91,8 @@ This project is ready for platforms like Render, Railway, or Vercel.
 - Start command: `npm start`
 - Add environment variables from `.env.example`.
 
+`render.yaml` is included so Render can auto-detect service settings from the repo.
+
 ### Vercel (Node server)
 - Deploy as a Node.js project.
 - Ensure environment variables are configured.
