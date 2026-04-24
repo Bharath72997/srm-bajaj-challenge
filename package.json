@@ -1,0 +1,21 @@
+{
+  "name": "srm-bfhl-challenge",
+  "version": "1.0.0",
+  "description": "SRM Full Stack Engineering Challenge - BFHL",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "srm",
+    "bfhl",
+    "express"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
+  }
+}

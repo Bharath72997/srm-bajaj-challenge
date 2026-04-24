@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BFHL Hierarchy Analyzer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <main class="container">
+    <section class="hero card">
+      <p class="kicker">SRM Full Stack Engineering Challenge</p>
+      <h1>Hierarchy Parser Playground</h1>
+      <p class="subtitle">Paste edges, call <strong>/bfhl</strong>, and inspect trees, cycles, and summary in a structured view.</p>
+    </section>
+
+    <section class="card form-card">
+      <label for="edgesInput">Node List (comma or newline separated)</label>
+      <textarea id="edgesInput" spellcheck="false">A->B, A->C, B->D
+C->E
+E->F
+X->Y
+Y->Z
+Z->X
+P->Q
+Q->R
+G->H
+G->H
+G->I
+hello
+1->2
+A-></textarea>
+
+      <div class="actions">
+        <button id="submitBtn">Analyze</button>
+        <button id="sampleBtn" class="ghost">Use Sample</button>
+      </div>
+
+      <p id="statusText" class="status" aria-live="polite"></p>
+      <p id="errorText" class="error" aria-live="assertive"></p>
+    </section>
+
+    <section id="resultPanel" class="card result-card hidden">
+      <h2>API Response</h2>
+      <div id="metaGrid" class="meta-grid"></div>
+      <div id="hierarchiesGrid" class="hierarchies-grid"></div>
+      <h3>Raw JSON</h3>
+      <pre id="jsonOutput"></pre>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

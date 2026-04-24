@@ -1,0 +1,278 @@
+:root {
+  --bg: #fff8ef;
+  --card: #fffefb;
+  --text: #1f1b16;
+  --muted: #655a50;
+  --line: #ead9c7;
+  --accent: #ff6b35;
+  --accent-2: #0f766e;
+  --danger: #b91c1c;
+  --shadow: 0 16px 45px rgba(45, 24, 10, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text);
+  background: radial-gradient(circle at 12% 15%, #ffe2c1 0%, transparent 35%),
+    radial-gradient(circle at 90% 10%, #dff4ef 0%, transparent 38%),
+    var(--bg);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.bg-orb {
+  position: fixed;
+  border-radius: 999px;
+  filter: blur(45px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.orb-1 {
+  width: 220px;
+  height: 220px;
+  background: rgba(255, 107, 53, 0.26);
+  top: -40px;
+  right: -30px;
+}
+
+.orb-2 {
+  width: 260px;
+  height: 260px;
+  background: rgba(15, 118, 110, 0.22);
+  bottom: -60px;
+  left: -40px;
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  width: min(980px, 92vw);
+  margin: 32px auto 42px;
+  display: grid;
+  gap: 18px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  padding: 20px;
+  animation: rise 420ms ease-out;
+}
+
+.hero h1,
+.result-card h2,
+.result-card h3,
+.form-card label {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.hero h1 {
+  margin: 8px 0;
+  font-size: clamp(1.6rem, 3.2vw, 2.3rem);
+  line-height: 1.1;
+}
+
+.kicker {
+  margin: 0;
+  color: var(--accent-2);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--muted);
+}
+
+textarea {
+  width: 100%;
+  min-height: 170px;
+  margin-top: 8px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  padding: 12px;
+  resize: vertical;
+  font: 500 0.95rem/1.45 'DM Sans', sans-serif;
+  background: #fffdfa;
+}
+
+textarea:focus {
+  outline: 2px solid rgba(255, 107, 53, 0.35);
+  border-color: var(--accent);
+}
+
+.actions {
+  margin-top: 12px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+button {
+  border: none;
+  border-radius: 999px;
+  padding: 10px 16px;
+  font: 700 0.92rem 'Space Grotesk', sans-serif;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+#submitBtn {
+  background: linear-gradient(120deg, var(--accent), #ff8f57);
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(255, 107, 53, 0.35);
+}
+
+button.ghost {
+  background: #f5f0e8;
+  color: #463b33;
+  border: 1px solid #e1d2bf;
+}
+
+.status {
+  margin-top: 10px;
+  color: var(--accent-2);
+  min-height: 20px;
+}
+
+.error {
+  margin-top: 6px;
+  color: var(--danger);
+  min-height: 20px;
+}
+
+.hidden {
+  display: none;
+}
+
+.meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.meta-item {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px;
+  background: #fffcf8;
+}
+
+.meta-item .label {
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.meta-item .value {
+  margin-top: 4px;
+  font-weight: 700;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.hierarchies-grid {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.h-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  background: #fffdf9;
+}
+
+.h-title {
+  margin: 0 0 8px;
+  font: 700 1rem 'Space Grotesk', sans-serif;
+}
+
+.tag {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 4px 8px;
+  font-size: 0.8rem;
+  margin-left: 8px;
+}
+
+.tag.cycle {
+  color: #7f1d1d;
+  background: #fee2e2;
+}
+
+.tag.depth {
+  color: #0b4f4a;
+  background: #ccfbf1;
+}
+
+pre {
+  margin: 0;
+  border-radius: 12px;
+  background: #1a1816;
+  color: #ffefe1;
+  padding: 12px;
+  overflow: auto;
+  font-size: 0.85rem;
+}
+
+ul.tree {
+  list-style: none;
+  margin: 6px 0 0;
+  padding-left: 16px;
+  border-left: 2px solid #edd9c5;
+}
+
+ul.tree li {
+  margin: 6px 0;
+  position: relative;
+}
+
+ul.tree li::before {
+  content: '';
+  width: 10px;
+  height: 2px;
+  background: #edd9c5;
+  position: absolute;
+  left: -16px;
+  top: 0.75em;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    width: 94vw;
+    margin-top: 18px;
+  }
+
+  .card {
+    padding: 16px;
+    border-radius: 14px;
+  }
+}
